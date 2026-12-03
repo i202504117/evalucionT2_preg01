@@ -30,4 +30,9 @@ public class ReservaServiceTest {
         String resultado = service.registrarHabitacion("401", "Carlos Perez", LocalDate.now().plusDays(2));
         assertEquals("Ingrese una habitación valida", resultado);
     }
+    @Test
+    void test3_debeRetornarErrorCuandoNombreClienteTieneMenosDeCuatroLetras() {
+        String resultado = service.registrarHabitacion("205", "Ana", LocalDate.now().plusDays(2));
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+    }
 }
