@@ -1,0 +1,28 @@
+package org.softer;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.softer.reservas.ReservaRepository;
+import org.softer.reservas.ReservaService;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@ExtendWith(MockitoExtension.class)
+public class ReservaServiceTest {
+
+    @Mock
+    private ReservaRepository repository;
+
+    @InjectMocks
+    private ReservaService service;
+
+    @Test
+    void test1_debeRetornarErrorCuandoHayCamposVacios() {
+        String resultado = service.registrarHabitacion("101", "   ", LocalDate.now().plusDays(2));
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+    }
+}
