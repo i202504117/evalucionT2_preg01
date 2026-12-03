@@ -24,7 +24,13 @@ public class ReservaService {
         if (!fechaReserva.isAfter(LocalDate.now())) {
             return "La fecha de reserva debe ser posterior a la fecha actual";
         }
-        return null;
+        ReservaHabitacion reserva = new ReservaHabitacion(
+                numeroHabitacion.trim(),
+                nombreCliente.trim(),
+                fechaReserva
+        );
+        repository.guardar(reserva);
+        return "Reserva registrada exitosamente";
 
     }
 
