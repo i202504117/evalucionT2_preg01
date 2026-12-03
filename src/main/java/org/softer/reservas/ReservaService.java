@@ -22,7 +22,7 @@ public class ReservaService {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
         if (!fechaReserva.isAfter(LocalDate.now())) {
-            return "La fecha de reserva debe ser posterior a la fecha actual";
+            return "Debe ingresar una fecha valida";
         }
         ReservaHabitacion reserva = new ReservaHabitacion(
                 numeroHabitacion.trim(),
@@ -30,7 +30,7 @@ public class ReservaService {
                 fechaReserva
         );
         repository.guardar(reserva);
-        return "Reserva registrada exitosamente";
+        return "El registro ha sido exitoso";
 
 
     }

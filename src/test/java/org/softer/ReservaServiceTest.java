@@ -40,14 +40,15 @@ public class ReservaServiceTest {
     @Test
     void test4_debeRetornarErrorCuandoFechaReservaNoEsPosteriorAHoy() {
         String resultado = service.registrarHabitacion("205", "Carlos Perez", LocalDate.now());
-        assertEquals("La fecha de reserva debe ser posterior a la fecha actual", resultado);
+        assertEquals("Debe ingresar una fecha valida", resultado);
     }
+
     @Test
     void test5_debeRegistrarHabitacionCuandoDatosSonValidos() {
         LocalDate fechaFutura = LocalDate.now().plusDays(2);
         String resultado = service.registrarHabitacion("205", "Carlos Perez", fechaFutura);
 
-        assertEquals("Reserva registrada exitosamente", resultado);
+        assertEquals("El registro ha sido exitoso", resultado);
         verify(repository).guardar(any(ReservaHabitacion.class));
     }
 
